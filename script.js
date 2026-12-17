@@ -46,6 +46,7 @@ let autoSlideTimer = null;
 let autoShowRunning = false;
 let awardAudio = null;
 let youtubeReady = false;
+let youtubePlaying = false;
 
 function playLocalBacksound() {
   awardAudio = awardAudio || $("awardAudio");
@@ -85,6 +86,12 @@ function loadYoutubeSoundtrack() {
     youtubePlayer.playVideo();
     if (audioEnabled) youtubePlayer.unMute();
     else youtubePlayer.mute();
+    setTimeout(() => {
+      if (youtubePlayer?.getPlayerState() === YT.PlayerState.PLAYING) {
+        youtubePlaying = true;
+        stopLocalBacksound();
+      }
+    }, 1200);
     return;
   }
   if (youtubeApiLoading) return;
@@ -109,7 +116,6 @@ function loadYoutubeSoundtrack() {
       events: {
         onReady: (event) => {
           youtubeReady = true;
-          stopLocalBacksound();
           event.target.setVolume(55);
           if (audioEnabled) {
             event.target.unMute();
@@ -117,6 +123,22 @@ function loadYoutubeSoundtrack() {
           } else {
             event.target.mute();
           }
+        },
+        onStateChange: (event) => {
+          if (event.data === YT.PlayerState.PLAYING) {
+            youtubePlaying = true;
+            stopLocalBacksound();
+            $("soundGate")?.classList.add("hidden");
+          }
+          if (event.data === YT.PlayerState.ENDED) {
+            event.target.seekTo(0);
+            event.target.playVideo();
+          }
+        },
+        onError: () => {
+          youtubeReady = false;
+          youtubePlaying = false;
+          playLocalBacksound();
         }
       }
     });

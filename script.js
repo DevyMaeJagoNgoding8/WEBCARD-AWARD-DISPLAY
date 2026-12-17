@@ -45,10 +45,15 @@ let youtubeApiLoading = false;
 let autoSlideTimer = null;
 let autoShowRunning = false;
 let awardAudio = null;
+let youtubeReady = false;
 
 function playLocalBacksound() {
   awardAudio = awardAudio || $("awardAudio");
   if (!awardAudio || !audioEnabled) return;
+  if (youtubeReady) {
+    stopLocalBacksound();
+    return;
+  }
   awardAudio.onplaying = () => $("soundGate")?.classList.add("hidden");
   awardAudio.onerror = () => {
     const gate = $("soundGate");
@@ -103,9 +108,15 @@ function loadYoutubeSoundtrack() {
       },
       events: {
         onReady: (event) => {
-          event.target.setVolume(45);
-          event.target.mute();
-          event.target.pauseVideo();
+          youtubeReady = true;
+          stopLocalBacksound();
+          event.target.setVolume(55);
+          if (audioEnabled) {
+            event.target.unMute();
+            event.target.playVideo();
+          } else {
+            event.target.mute();
+          }
         }
       }
     });
@@ -295,6 +306,7 @@ function startAutoShow() {
   if (autoShowRunning) return;
   autoShowRunning = true;
   playLocalBacksound();
+  loadYoutubeSoundtrack();
   startAmbient();
   ui.controls.classList.add("hidden");
   showOpeningSequence(() => {
@@ -433,7 +445,7 @@ function drawCertificate() {
     ctx.fillText("Mentor", 460, 900);
     ctx.fillText("Phoenix Creative Kingdom", 1140, 900);
     ctx.font = "500 21px DM Sans, Arial";
-    ctx.fillText("Febe · DevyMae", 460, 940);
+    ctx.fillText("DevyMae", 460, 940);
   };
   logo.src = "assets/phoenix-logo.png";
 }
@@ -459,6 +471,7 @@ $("startBtn").addEventListener("click", () => {
   presentation = winners;
   ui.place.textContent = "PENGHARGAAN";
   playLocalBacksound();
+  loadYoutubeSoundtrack();
   startAmbient();
   startCountdown(() => renderWinner(0));
 });
@@ -467,6 +480,7 @@ $("finalistsBtn").addEventListener("click", () => {
   presentation = finalists;
   ui.place.textContent = "DAFTAR FINALIS";
   playLocalBacksound();
+  loadYoutubeSoundtrack();
   startAmbient();
   renderWinner(0);
 });
@@ -510,11 +524,19 @@ $("audioBtn").addEventListener("click", () => {
   $("audioBtn").title = audioEnabled ? "Matikan efek suara" : "Aktifkan efek suara";
   $("audioBtn").setAttribute("aria-pressed", String(audioEnabled));
   if (audioEnabled) {
-    playLocalBacksound();
+    if (youtubePlayer) {
+      youtubePlayer.unMute();
+      youtubePlayer.playVideo();
+      stopLocalBacksound();
+    } else {
+      loadYoutubeSoundtrack();
+      playLocalBacksound();
+    }
     startAmbient();
     playTone(523.25, 0.35, "sine", 0.05);
   } else {
     stopLocalBacksound();
+    if (youtubePlayer) youtubePlayer.mute();
     stopAmbient();
   }
 });
@@ -523,7 +545,14 @@ $("soundGate").addEventListener("click", () => {
   $("soundGate").classList.add("hidden");
   $("audioBtn").textContent = "♪";
   $("audioBtn").setAttribute("aria-pressed", "true");
-  playLocalBacksound();
+  if (youtubePlayer) {
+    youtubePlayer.unMute();
+    youtubePlayer.playVideo();
+    stopLocalBacksound();
+  } else {
+    loadYoutubeSoundtrack();
+    playLocalBacksound();
+  }
   startAmbient();
   ensureAudio();
 });
@@ -541,7 +570,14 @@ document.addEventListener("keydown", (e) => {
 
 document.addEventListener("pointerdown", () => {
   if (audioEnabled) {
-    playLocalBacksound();
+    if (youtubePlayer) {
+      youtubePlayer.unMute();
+      youtubePlayer.playVideo();
+      stopLocalBacksound();
+    } else {
+      loadYoutubeSoundtrack();
+      playLocalBacksound();
+    }
   }
   ensureAudio();
 }, { once: true });

@@ -15,3 +15,6 @@ Thumbs.db
 *.temp
 .cache/
 .vercel/
+.DS_Store
+Thumbs.db
+*.log

@@ -85,6 +85,7 @@ h1 em{color:var(--gold2);font-weight:600}
 .loading{position:fixed;z-index:10;inset:0;background:#080b18;display:flex;align-items:center;justify-content:center;gap:12px;color:#c5cada;font-size:12px;letter-spacing:1px}
 .loading span{width:9px;height:9px;border-radius:50%;background:var(--gold);animation:pulse 1s infinite}
 .youtube-soundtrack{position:fixed;width:1px;height:1px;left:-20px;bottom:-20px;opacity:0;pointer-events:none;overflow:hidden}
+.sound-gate{position:fixed;z-index:30;left:50%;bottom:92px;transform:translateX(-50%);border:1px solid #ffe6a399;border-radius:999px;padding:13px 22px;background:#11172bf2;color:#ffe6a3;font:800 11px Outfit;letter-spacing:2px;box-shadow:0 14px 45px #0009;cursor:pointer}
 .certificate-view{position:fixed;z-index:12;inset:0;display:grid;place-content:center;gap:16px;background:#050816dc;backdrop-filter:blur(18px)}
 .certificate-view canvas{width:min(92vw,1120px);max-height:72vh;object-fit:contain;border-radius:12px;box-shadow:0 28px 90px #000b}
 .certificate-actions{display:flex;justify-content:center;gap:10px}

@@ -49,10 +49,22 @@ let awardAudio = null;
 function playLocalBacksound() {
   awardAudio = awardAudio || $("awardAudio");
   if (!awardAudio || !audioEnabled) return;
-  awardAudio.volume = 0.72;
+  awardAudio.onplaying = () => $("soundGate")?.classList.add("hidden");
+  awardAudio.onerror = () => {
+    const gate = $("soundGate");
+    if (gate) {
+      gate.textContent = "SUARA GAGAL DIMUAT";
+      gate.classList.remove("hidden");
+    }
+  };
+  awardAudio.muted = false;
+  awardAudio.volume = 1;
   const attempt = awardAudio.play();
   if (attempt && typeof attempt.catch === "function") {
-    attempt.catch(() => {});
+    attempt.catch(() => {
+      const gate = $("soundGate");
+      if (gate) gate.classList.remove("hidden");
+    });
   }
 }
 
@@ -506,7 +518,17 @@ $("audioBtn").addEventListener("click", () => {
     stopAmbient();
   }
 });
+$("soundGate").addEventListener("click", () => {
+  audioEnabled = true;
+  $("soundGate").classList.add("hidden");
+  $("audioBtn").textContent = "♪";
+  $("audioBtn").setAttribute("aria-pressed", "true");
+  playLocalBacksound();
+  startAmbient();
+  ensureAudio();
+});
 document.addEventListener("keydown", (e) => {
+  if (audioEnabled) playLocalBacksound();
   if (e.key === "Escape" && !ui.certificateView.classList.contains("hidden")) {
     closeCertificate();
     return;

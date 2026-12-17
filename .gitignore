@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+
+# Local tooling and caches
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.temp
+.cache/
+.vercel/

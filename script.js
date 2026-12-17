@@ -44,6 +44,24 @@ let youtubePlayer = null;
 let youtubeApiLoading = false;
 let autoSlideTimer = null;
 let autoShowRunning = false;
+let awardAudio = null;
+
+function playLocalBacksound() {
+  awardAudio = awardAudio || $("awardAudio");
+  if (!awardAudio || !audioEnabled) return;
+  awardAudio.volume = 0.72;
+  const attempt = awardAudio.play();
+  if (attempt && typeof attempt.catch === "function") {
+    attempt.catch(() => {});
+  }
+}
+
+function stopLocalBacksound() {
+  if (!awardAudio) awardAudio = $("awardAudio");
+  if (awardAudio) {
+    awardAudio.pause();
+  }
+}
 
 function loadYoutubeSoundtrack() {
   if (youtubePlayer) {
@@ -74,9 +92,8 @@ function loadYoutubeSoundtrack() {
       events: {
         onReady: (event) => {
           event.target.setVolume(45);
-          if (audioEnabled) event.target.unMute();
-          else event.target.mute();
-          event.target.playVideo();
+          event.target.mute();
+          event.target.pauseVideo();
         }
       }
     });
@@ -265,7 +282,7 @@ function stopAutoShow() {
 function startAutoShow() {
   if (autoShowRunning) return;
   autoShowRunning = true;
-  loadYoutubeSoundtrack();
+  playLocalBacksound();
   startAmbient();
   ui.controls.classList.add("hidden");
   showOpeningSequence(() => {
@@ -429,7 +446,7 @@ $("startBtn").addEventListener("click", () => {
   stopAutoShow();
   presentation = winners;
   ui.place.textContent = "PENGHARGAAN";
-  loadYoutubeSoundtrack();
+  playLocalBacksound();
   startAmbient();
   startCountdown(() => renderWinner(0));
 });
@@ -437,7 +454,7 @@ $("finalistsBtn").addEventListener("click", () => {
   stopAutoShow();
   presentation = finalists;
   ui.place.textContent = "DAFTAR FINALIS";
-  loadYoutubeSoundtrack();
+  playLocalBacksound();
   startAmbient();
   renderWinner(0);
 });
@@ -481,12 +498,11 @@ $("audioBtn").addEventListener("click", () => {
   $("audioBtn").title = audioEnabled ? "Matikan efek suara" : "Aktifkan efek suara";
   $("audioBtn").setAttribute("aria-pressed", String(audioEnabled));
   if (audioEnabled) {
-    if (youtubePlayer) youtubePlayer.unMute();
-    else loadYoutubeSoundtrack();
+    playLocalBacksound();
     startAmbient();
     playTone(523.25, 0.35, "sine", 0.05);
   } else {
-    if (youtubePlayer) youtubePlayer.mute();
+    stopLocalBacksound();
     stopAmbient();
   }
 });
@@ -502,8 +518,9 @@ document.addEventListener("keydown", (e) => {
 });
 
 document.addEventListener("pointerdown", () => {
-  if (!youtubePlayer && audioEnabled) loadYoutubeSoundtrack();
-  else if (youtubePlayer && audioEnabled) youtubePlayer.unMute();
+  if (audioEnabled) {
+    playLocalBacksound();
+  }
   ensureAudio();
 }, { once: true });
 

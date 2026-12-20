@@ -49,13 +49,14 @@
       </div>
       <div class="intro-actions">
         <button class="primary-button" id="startBtn">MULAI PENGUMUMAN <span>→</span></button>
-        <button class="ghost-button" id="finalistsBtn">LIHAT FINALIS</button>
+        <button class="ghost-button" id="finalistsBtn">LIHAT 15 FINALIS</button>
       </div>
     </section>
 
     <section class="countdown hidden" id="countdown" aria-live="assertive">
-      <div class="countdown-ring"><span id="countdownNumber">3</span></div>
-      <p>PENGUMUMAN AKAN DIMULAI</p>
+      <video id="announcementVideo" preload="auto" playsinline>
+        <source src="assets/countdown-liftoff-silent.mp4" type="video/mp4">
+      </video>
     </section>
 
     <section class="announcement hidden" id="announcement" aria-live="polite">
@@ -71,6 +72,25 @@
       </div>
       <div class="progress"><span id="progressBar"></span></div>
       <p class="counter" id="counter">0 / 0</p>
+    </section>
+
+    <section class="ranking hidden" id="rankingBoard" aria-live="polite" aria-label="Peringkat peserta">
+      <div class="ranking-heading">
+        <div>
+          <p class="eyebrow">HASIL PENILAIAN</p>
+          <h2>Peringkat Peserta</h2>
+        </div>
+        <div class="ranking-live"><i></i> LIVE RANKING</div>
+      </div>
+      <div class="ranking-table-wrap">
+        <table class="ranking-table">
+          <thead>
+            <tr><th>RANK</th><th>NAMA PESERTA</th><th>NILAI</th></tr>
+          </thead>
+          <tbody id="rankingList"></tbody>
+        </table>
+      </div>
+      <div class="ranking-dots" id="rankingDots" aria-hidden="true"></div>
     </section>
 
     <section class="certificate-view hidden" id="certificateView" aria-label="Sertifikat penghargaan">
@@ -107,11 +127,11 @@
     <button id="nextBtn" title="Berikutnya (→ / Spasi)">BERIKUTNYA →</button>
     <button id="fullscreenBtn" title="Layar penuh">⛶</button>
     <button id="certificateBtn" title="Sertifikat penghargaan">SERTIFIKAT</button>
+    <button id="rankingBtn" title="Tampilkan ranking peserta">RANKING</button>
     <button id="audioBtn" title="Matikan atau nyalakan backsound" aria-label="Matikan atau nyalakan backsound" aria-pressed="true">♪</button>
   </nav>
   <div id="youtubeSoundtrack" class="youtube-soundtrack" aria-hidden="true"></div>
-  <audio id="awardAudio" src="assets/award-backsound.wav" preload="auto" loop></audio>
-  <button class="sound-gate hidden" id="soundGate" type="button">AKTIFKAN SUARA</button>
+  <audio id="awardAudio" src="assets/epic-cinematic.mp3" preload="auto" autoplay loop></audio>
   <div class="loading" id="loading"><span></span> Menghubungkan ke pusat data...</div>
   <script src="script.js"></script>
 </body>

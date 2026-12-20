@@ -5,35 +5,78 @@ const ui = {
   place: $("placeKicker"), name: $("winnerName"), institution: $("winnerInstitution"),
   title: $("winnerTitle"), progress: $("progressBar"), counter: $("counter"),
   countdown: $("countdown"), countdownNumber: $("countdownNumber"),
+  announcementVideo: $("announcementVideo"),
   openingLogo: $("openingLogo"), presenting: $("presenting"),
-  certificateView: $("certificateView"), certificateCanvas: $("certificateCanvas")
+  certificateView: $("certificateView"), certificateCanvas: $("certificateCanvas"),
+  rankingBoard: $("rankingBoard"), rankingList: $("rankingList"), rankingDots: $("rankingDots")
 };
 const winners = [
-  { place:"Juara 1", name:"Saniatun Nafisah", institution:"Phoenix Creative Kingdom (PCK)", title:"projectbirthdayfromsania" },
-  { place:"Juara 2", name:"HERA", institution:"Phoenix Creative Kingdom (PCK)", title:"birthday-devymae.tiiny.site" },
-  { place:"Juara 3", name:"Mia Al-Malik", institution:"PCK (Phoenix Creative Kingdom)", title:"Selamat Ulang Tahun Kak DevyMae" },
-  { place:"Juara Harapan 1", name:"Damai Ami Hasmaranto", institution:"Phoenix Creative Kingdom", title:"Damai-kartu-ulang-tahun-devymae (1).html" },
-  { place:"Juara Harapan 2", name:"Esty Permata", institution:"Phoenix Creative Kingdom", title:"happybirthdaydevymaefromestypermata" },
-  { place:"Juara Harapan 3", name:"Shanty Yamato", institution:"PHOENIX CREATIVE KINGDOM", title:"Kartu_ucapan_ultah_2026" }
+  { id:"P011", rank:1, place:"Juara 1", name:"Saniatun Nafisah", institution:"Phoenix Creative Kingdom (PCK)", title:"projectbirthdayfromsania", score:276 },
+  { id:"P32024F4D", rank:2, place:"Juara 2", name:"HERA", institution:"Phoenix Creative Kingdom (PCK)", title:"birthday-devymae.tiiny.site", score:267 },
+  { id:"P601799DD", rank:3, place:"Juara 3", name:"Mia Al-Malik", institution:"PCK (Phoenix Creative Kingdom)", title:"Selamat Ulang Tahun Kak DevyMae", score:267 },
+  { id:"PAFA4B154", rank:4, place:"Juara Harapan 1", name:"Damai Ami Hasmaranto", institution:"Phoenix Creative Kingdom", title:"Damai-kartu-ulang-tahun-devymae (1).html", score:264 },
+  { id:"P311F264F", rank:5, place:"Juara Harapan 2", name:"Esty Permata", institution:"Phoenix Creative Kingdom", title:"happybirthdaydevymaefromestypermata", score:258 },
+  { id:"P79F1E3A9", rank:6, place:"Juara Harapan 3", name:"Shanty Yamato", institution:"PHOENIX CREATIVE KINGDOM", title:"Kartu_ucapan_ultah_2026", score:255 }
 ];
 
 const finalists = [
-  { place:"Finalis 1", name:"Saniatun Nafisah", institution:"Phoenix Creative Kingdom (PCK)", title:"projectbirthdayfromsania" },
-  { place:"Finalis 2", name:"HERA", institution:"Phoenix Creative Kingdom (PCK)", title:"birthday-devymae.tiiny.site" },
-  { place:"Finalis 3", name:"Mia Al-Malik", institution:"PCK (Phoenix Creative Kingdom)", title:"Selamat Ulang Tahun Kak DevyMae" },
-  { place:"Finalis 4", name:"Damai Ami Hasmaranto", institution:"Phoenix Creative Kingdom", title:"Damai-kartu-ulang-tahun-devymae (1).html" },
-  { place:"Finalis 5", name:"Esty Permata", institution:"Phoenix Creative Kingdom", title:"happybirthdaydevymaefromestypermata" },
-  { place:"Finalis 6", name:"Shanty Yamato", institution:"PHOENIX CREATIVE KINGDOM", title:"Kartu_ucapan_ultah_2026" },
-  { place:"Finalis 7", name:"Joan Septian", institution:"PHOENIX CRAETIVE KINGDOM", title:"Webcarddevymae" },
-  { place:"Finalis 8", name:"Rayanimasi", institution:"Phoenix Creative Kingdom", title:"RayWebCard" },
-  { place:"Finalis 9", name:"Lailanur9", institution:"PCK", title:"Happy Birthdaaay Kak DevyMaey" },
-  { place:"Finalis 10", name:"Zee zeesty", institution:"PCK", title:"Zeestycard" },
-  { place:"Finalis 11", name:"Villy", institution:"PCK", title:"Happy-birthday-devymaefromvilly" },
-  { place:"Finalis 12", name:"Giovanna Maria Vianney", institution:"Phoenix Creative Kingdom", title:"Monreve88" },
-  { place:"Finalis 13", name:"Purwanti Daimi", institution:"Universitas Mayasari Bakti", title:"Selamat Ulang Tahun Devy Mae" },
-  { place:"Finalis 14", name:"Niken", institution:"Phoenix Creative Kingdom", title:"Selamat ulang tahun ka devy" },
-  { place:"Finalis 15", name:"Heni Nafarin", institution:"Umum (Ibu Rumah Tangga)", title:"kartu-DevyMae-tahun-baru-2027" }
+  { id:"P011", rank:1, place:"Peringkat 1", name:"Saniatun Nafisah", institution:"Phoenix Creative Kingdom (PCK)", title:"projectbirthdayfromsania", score:276 },
+  { id:"P32024F4D", rank:2, place:"Peringkat 2", name:"HERA", institution:"Phoenix Creative Kingdom (PCK)", title:"birthday-devymae.tiiny.site", score:267 },
+  { id:"P601799DD", rank:3, place:"Peringkat 3", name:"Mia Al-Malik", institution:"PCK (Phoenix Creative Kingdom)", title:"Selamat Ulang Tahun Kak DevyMae", score:267 },
+  { id:"PAFA4B154", rank:4, place:"Peringkat 4", name:"Damai Ami Hasmaranto", institution:"Phoenix Creative Kingdom", title:"Damai-kartu-ulang-tahun-devymae (1).html", score:264 },
+  { id:"P311F264F", rank:5, place:"Peringkat 5", name:"Esty Permata", institution:"Phoenix Creative Kingdom", title:"happybirthdaydevymaefromestypermata", score:258 },
+  { id:"P79F1E3A9", rank:6, place:"Peringkat 6", name:"Shanty Yamato", institution:"PHOENIX CREATIVE KINGDOM", title:"Kartu_ucapan_ultah_2026", score:255 },
+  { id:"PB9923598", rank:7, place:"Peringkat 7", name:"Joan Septian", institution:"PHOENIX CRAETIVE KINGDOM", title:"Webcarddevymae", score:234 },
+  { id:"PF3CE67B3", rank:8, place:"Peringkat 8", name:"Rayanimasi", institution:"Phoenix Creative Kingdom", title:"RayWebCard", score:231 },
+  { id:"P5FF153C1", rank:9, place:"Peringkat 9", name:"Lailanur9", institution:"PCK", title:"Happy Birthdaaay Kak DevyMaey", score:228 },
+  { id:"P002", rank:10, place:"Peringkat 10", name:"Zee zeesty", institution:"PCK", title:"Zeestycard", score:216 },
+  { id:"PE3870871", rank:11, place:"Peringkat 11", name:"Villy", institution:"PCK", title:"Happy-birthday-devymaefromvilly", score:210 },
+  { id:"P014", rank:12, place:"Peringkat 12", name:"Giovanna Maria Vianney", institution:"Phoenix Creative Kingdom", title:"Monreve88", score:207 },
+  { id:"P003", rank:13, place:"Peringkat 13", name:"Purwanti Daimi", institution:"Universitas Mayasari Bakti", title:"Selamat Ulang Tahun Devy Mae", score:201 },
+  { id:"P1156A8F9", rank:14, place:"Peringkat 14", name:"Niken", institution:"Phoenix Creative Kingdom", title:"Selamat ulang tahun ka devy", score:198 },
+  { id:"P001", rank:15, place:"Peringkat 15", name:"Heni Nafarin", institution:"Umum (Ibu Rumah Tangga)", title:"kartu-DevyMae-tahun-baru-2027", score:195 }
 ];
+const finalistsAlphabetical = [...finalists].sort((a, b) =>
+  a.name.localeCompare(b.name, "id", { sensitivity: "base" })
+);
+let rankingData = finalists.map((participant) => ({ ...participant }));
+async function loadRankingCsv() {
+  try {
+    const response = await fetch("assets/webcard-ranking-2026-12-17.csv");
+    if (!response.ok) return;
+    const text = await response.text();
+    const rows = text.trim().split(/\r?\n/).map((line) => {
+      const values = [];
+      let value = "";
+      let quoted = false;
+      for (let i = 0; i < line.length; i++) {
+        if (line[i] === '"' && line[i + 1] === '"') {
+          value += '"';
+          i++;
+        } else if (line[i] === '"') {
+          quoted = !quoted;
+        } else if (line[i] === "," && !quoted) {
+          values.push(value);
+          value = "";
+        } else {
+          value += line[i];
+        }
+      }
+      values.push(value);
+      return values;
+    });
+    rankingData = rows.slice(1).filter((row) => row.length >= 6).map((row) => ({
+      rank: Number(row[0]),
+      id: row[1],
+      name: row[2],
+      institution: row[3],
+      title: row[4],
+      score: Number(row[5])
+    })).sort((a, b) => b.score - a.score || a.rank - b.rank);
+  } catch (error) {
+    console.warn("Ranking CSV tidak dapat dimuat", error);
+  }
+}
 let current = -1;
 let presentation = winners;
 let audioEnabled = true;
@@ -47,6 +90,30 @@ let autoShowRunning = false;
 let awardAudio = null;
 let youtubeReady = false;
 let youtubePlaying = false;
+let countdownBuffer = null;
+let countdownSource = null;
+let countdownSyncTimer = null;
+
+async function loadCountdownAudio() {
+  ensureAudio();
+  if (!audioContext) return null;
+  if (countdownBuffer) return countdownBuffer;
+  const response = await fetch("assets/countdown-liftoff.mp3");
+  const bytes = await response.arrayBuffer();
+  countdownBuffer = await audioContext.decodeAudioData(bytes);
+  return countdownBuffer;
+}
+
+function stopCountdownAudio() {
+  if (countdownSource) {
+    try { countdownSource.stop(); } catch (error) {}
+    countdownSource = null;
+  }
+  if (countdownSyncTimer) {
+    clearInterval(countdownSyncTimer);
+    countdownSyncTimer = null;
+  }
+}
 
 function playLocalBacksound() {
   awardAudio = awardAudio || $("awardAudio");
@@ -55,22 +122,14 @@ function playLocalBacksound() {
     stopLocalBacksound();
     return;
   }
-  awardAudio.onplaying = () => $("soundGate")?.classList.add("hidden");
+  awardAudio.onplaying = () => {};
   awardAudio.onerror = () => {
-    const gate = $("soundGate");
-    if (gate) {
-      gate.textContent = "SUARA GAGAL DIMUAT";
-      gate.classList.remove("hidden");
-    }
+    console.warn("Backsound pembuka gagal dimuat");
   };
   awardAudio.muted = false;
-  awardAudio.volume = 1;
   const attempt = awardAudio.play();
   if (attempt && typeof attempt.catch === "function") {
-    attempt.catch(() => {
-      const gate = $("soundGate");
-      if (gate) gate.classList.remove("hidden");
-    });
+    attempt.catch(() => {});
   }
 }
 
@@ -79,6 +138,21 @@ function stopLocalBacksound() {
   if (awardAudio) {
     awardAudio.pause();
   }
+}
+
+function setBacksoundVolume(volume) {
+  awardAudio = awardAudio || $("awardAudio");
+  if (!awardAudio) return;
+  const fromVolume = awardAudio.volume;
+  const targetVolume = Math.max(0, Math.min(1, volume));
+  const startedAt = performance.now();
+  const duration = 350;
+  const changeVolume = (now) => {
+    const progress = Math.min(1, (now - startedAt) / duration);
+    awardAudio.volume = fromVolume + (targetVolume - fromVolume) * progress;
+    if (progress < 1) requestAnimationFrame(changeVolume);
+  };
+  requestAnimationFrame(changeVolume);
 }
 
 function loadYoutubeSoundtrack() {
@@ -128,7 +202,6 @@ function loadYoutubeSoundtrack() {
           if (event.data === YT.PlayerState.PLAYING) {
             youtubePlaying = true;
             stopLocalBacksound();
-            $("soundGate")?.classList.add("hidden");
           }
           if (event.data === YT.PlayerState.ENDED) {
             event.target.seekTo(0);
@@ -151,7 +224,7 @@ function loadYoutubeSoundtrack() {
 }
 
 function showOnly(section) {
-  [ui.intro, ui.announcement, ui.notice, ui.empty, ui.openingLogo, ui.presenting, ui.certificateView]
+  [ui.intro, ui.announcement, ui.notice, ui.empty, ui.openingLogo, ui.presenting, ui.countdown, ui.certificateView, ui.rankingBoard]
     .forEach(el => el && el.classList.add("hidden"));
   if (section) section.classList.remove("hidden");
 }
@@ -249,9 +322,46 @@ function playTone(frequency, duration, type = "sine", volume = 0.08, delay = 0) 
 }
 
 function playSuspenseBeat() {
-  [110, 130.81, 146.83, 174.61].forEach((tone, index) => {
-    playTone(tone, 0.8, "triangle", 0.04, index * 0.78);
+  [55, 73.42, 92.5, 110, 146.83].forEach((tone, index) => {
+    playTone(tone, index === 4 ? 1.25 : 0.52, "sawtooth", index === 4 ? 0.07 : 0.045, index * 0.34);
   });
+  playTone(220, 0.18, "square", 0.025, 0.08);
+  playTone(220, 0.18, "square", 0.025, 0.72);
+  playTone(220, 0.18, "square", 0.025, 1.36);
+}
+
+function playCountdownBeep(number) {
+  ensureAudio();
+  if (!audioContext || !audioEnabled) return;
+  const now = audioContext.currentTime;
+  const frequency = number === 1 ? 880 : 660;
+  const oscillator = audioContext.createOscillator();
+  const overtone = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  oscillator.type = "square";
+  overtone.type = "triangle";
+  oscillator.frequency.setValueAtTime(frequency, now);
+  overtone.frequency.setValueAtTime(frequency * 2, now);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(number === 1 ? 0.13 : 0.095, now + 0.018);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
+  oscillator.connect(gain);
+  overtone.connect(gain);
+  gain.connect(audioContext.destination);
+  oscillator.start(now);
+  overtone.start(now);
+  oscillator.stop(now + 0.42);
+  overtone.stop(now + 0.42);
+  playTone(frequency * 0.5, 0.48, "sawtooth", 0.018);
+}
+
+function playOpeningSound() {
+  ensureAudio();
+  [65.41, 98, 130.81, 196].forEach((tone, index) => {
+    playTone(tone, 2.8, "sine", 0.035, index * 0.12);
+  });
+  playTone(261.63, 1.8, "triangle", 0.04, 0.7);
+  playTone(392, 1.8, "triangle", 0.032, 1.05);
 }
 
 function playRevealSound() {
@@ -261,29 +371,65 @@ function playRevealSound() {
   playTone(65.41, 1.4, "triangle", 0.09);
 }
 
-function startCountdown(onComplete) {
+async function startCountdown(onComplete) {
   ensureAudio();
-  playSuspenseBeat();
-  ui.countdown.classList.remove("hidden");
-  showOnly(null);
-  let count = 3;
-  ui.countdownNumber.textContent = count;
-
-  const timer = setInterval(() => {
-    count -= 1;
-    if (count > 0) {
-      ui.countdownNumber.textContent = count;
-      playTone(220 + (3 - count) * 55, 0.28, "triangle", 0.07);
-      return;
-    }
-    clearInterval(timer);
-    ui.countdownNumber.textContent = "!";
+  showOnly(ui.countdown);
+  stopCountdownAudio();
+  stopLocalBacksound();
+  ui.announcementVideo.pause();
+  ui.announcementVideo.onloadeddata = null;
+  ui.announcementVideo.oncanplay = null;
+  ui.announcementVideo.currentTime = 0;
+  ui.announcementVideo.muted = false;
+  ui.announcementVideo.volume = 1;
+  const buffer = await loadCountdownAudio();
+  if (!buffer) {
+    playLocalBacksound();
+    ui.countdown.classList.add("hidden");
+    onComplete();
+    return;
+  }
+  stopLocalBacksound();
+  if (ui.announcementVideo.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
+    await new Promise((resolve) => {
+      ui.announcementVideo.onloadeddata = resolve;
+      ui.announcementVideo.load();
+    });
+  }
+  ui.announcementVideo.onloadeddata = null;
+  ui.announcementVideo.currentTime = 0;
+  ui.announcementVideo.muted = false;
+  ui.announcementVideo.volume = 1;
+  const finishCountdown = () => {
+    stopCountdownAudio();
+    ui.announcementVideo.pause();
+    playLocalBacksound();
     playRevealSound();
-    setTimeout(() => {
-      ui.countdown.classList.add("hidden");
-      onComplete();
-    }, 650);
-  }, 1000);
+    ui.countdown.classList.add("hidden");
+    onComplete();
+  };
+  countdownSource = audioContext.createBufferSource();
+  const countdownGain = audioContext.createGain();
+  countdownGain.gain.setValueAtTime(1, audioContext.currentTime);
+  countdownSource.buffer = buffer;
+  countdownSource.connect(countdownGain).connect(audioContext.destination);
+  countdownSource.onended = finishCountdown;
+
+  const masterStartTime = audioContext.currentTime;
+  countdownSource.start(masterStartTime);
+  ui.announcementVideo.play().catch((error) => {
+    console.warn("Video countdown tidak dapat diputar.", error);
+  });
+  countdownSyncTimer = setInterval(() => {
+    if (!countdownSource) return;
+    const elapsed = audioContext.currentTime - masterStartTime;
+    if (elapsed >= 0 && Number.isFinite(ui.announcementVideo.duration)) {
+      const targetTime = Math.min(elapsed, ui.announcementVideo.duration);
+      if (Math.abs(ui.announcementVideo.currentTime - targetTime) > 0.12) {
+        ui.announcementVideo.currentTime = targetTime;
+      }
+    }
+  }, 40);
 }
 
 function animateName(text) {
@@ -305,6 +451,7 @@ function showOpeningSequence(onComplete) {
   setTimeout(() => {
     if (!autoShowRunning) return;
     showOnly(ui.presenting);
+    playLocalBacksound();
   }, 3800);
   setTimeout(() => {
     if (!autoShowRunning) return;
@@ -327,12 +474,10 @@ function stopAutoShow() {
 function startAutoShow() {
   if (autoShowRunning) return;
   autoShowRunning = true;
-  playLocalBacksound();
-  loadYoutubeSoundtrack();
   startAmbient();
   ui.controls.classList.add("hidden");
   showOpeningSequence(() => {
-    presentation = finalists;
+    presentation = finalistsAlphabetical;
     current = -1;
 
     const showFinalist = () => {
@@ -361,6 +506,8 @@ function startAutoShow() {
             setTimeout(() => {
               if (!autoShowRunning) return;
               stopAutoShow();
+              stopLocalBacksound();
+              ui.announcementVideo.pause();
               showOnly(ui.intro);
               ui.controls.classList.add("hidden");
             }, 5000);
@@ -381,8 +528,8 @@ function renderWinner(index) {
   if (!presentation.length) return;
   current = Math.max(0, Math.min(index, presentation.length - 1));
   const w = presentation[current];
-  ui.place.textContent = presentation === finalists
-    ? "DAFTAR FINALIS"
+  ui.place.textContent = (presentation === finalists || presentation === finalistsAlphabetical)
+    ? "DAFTAR 15 FINALIS"
     : String(w.place || "PENERIMA PENGHARGAAN").toUpperCase();
   animateName(w.name || "Nama tidak tersedia");
   ui.institution.textContent = w.institution || "";
@@ -405,71 +552,160 @@ function currentParticipant() {
   return presentation[current];
 }
 
-function drawCertificate() {
+async function drawCertificate() {
   const participant = currentParticipant();
   if (!participant) return;
   const canvas = ui.certificateCanvas;
   const ctx = canvas.getContext("2d");
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#eaf3f7";
+  ctx.fillRect(0, 0, 1600, 1000);
 
-  const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-  gradient.addColorStop(0, "#fffdf5");
-  gradient.addColorStop(0.5, "#f7f1df");
-  gradient.addColorStop(1, "#fffdf8");
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  const loadImage = (src) => new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = reject;
+    image.src = src;
+  });
+  let claudeBackground;
+  let topRightOrnament;
+  let topLeftOrnament;
+  let bottomRightOrnament;
+  let bottomLeftOrnament;
+  try {
+    [claudeBackground, topRightOrnament, topLeftOrnament, bottomRightOrnament, bottomLeftOrnament] = await Promise.all([
+      loadImage("assets/claude.jpg"),
+      loadImage("assets/ornamen-atas-kanan.png"),
+      loadImage("assets/ornamen-atas-kiri.png"),
+      loadImage("assets/ornamen-bawah-kanan.png"),
+      loadImage("assets/ornamen-bawah-kiri.png")
+    ]);
+  } catch (error) {
+    console.warn("Aset visual sertifikat gagal dimuat", error);
+  }
+  if (claudeBackground) {
+    ctx.save();
+    ctx.globalAlpha = .10;
+    ctx.filter = "blur(9px) saturate(.72)";
+    ctx.drawImage(claudeBackground, 34, 34, 1532, 932);
+    ctx.restore();
+  }
 
-  ctx.strokeStyle = "#b18a3d";
-  ctx.lineWidth = 18;
-  ctx.strokeRect(34, 34, canvas.width - 68, canvas.height - 68);
-  ctx.strokeStyle = "#1d2447";
-  ctx.lineWidth = 3;
-  ctx.strokeRect(58, 58, canvas.width - 116, canvas.height - 116);
+  ctx.save();
+  ctx.strokeStyle = "rgba(17,148,225,.10)";
+  ctx.lineWidth = 1;
+  for (let x = 0; x < 1600; x += 64) {
+    ctx.beginPath(); ctx.moveTo(x, 80); ctx.lineTo(x, 920); ctx.stroke();
+  }
+  for (let y = 80; y < 920; y += 64) {
+    ctx.beginPath(); ctx.moveTo(50, y); ctx.lineTo(1550, y); ctx.stroke();
+  }
+  ctx.restore();
 
-  const logo = new Image();
-  logo.onload = () => {
-    ctx.drawImage(logo, 700, 80, 200, 200);
+  ctx.save();
+  ctx.strokeStyle = "#0588d7";
+  ctx.lineWidth = 7;
+  ctx.strokeRect(34, 34, 1532, 932);
+  ctx.strokeStyle = "rgba(65,190,245,.75)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(52, 52, 1496, 896);
+  ctx.restore();
 
-    ctx.fillStyle = "#1d2447";
-    ctx.textAlign = "center";
-    ctx.font = "700 42px Outfit, Arial";
-    ctx.fillText("PHOENIX CREATIVE KINGDOM", 800, 330);
-    ctx.fillStyle = "#9b7938";
-    ctx.font = "700 28px Outfit, Arial";
-    ctx.fillText(presentation === winners ? "SERTIFIKAT PENGHARGAAN" : "SERTIFIKAT FINALIS", 800, 390);
+  if (topLeftOrnament) {
+    ctx.save();
+    ctx.globalAlpha = .88;
+    ctx.drawImage(topLeftOrnament, 54, 58, 430, 215);
+    ctx.restore();
+  }
+  if (topRightOrnament) {
+    ctx.save();
+    ctx.globalAlpha = .88;
+    ctx.drawImage(topRightOrnament, 1116, 58, 430, 215);
+    ctx.restore();
+  }
+  if (bottomLeftOrnament) {
+    ctx.save();
+    ctx.globalAlpha = .88;
+    ctx.drawImage(bottomLeftOrnament, 54, 728, 290, 230);
+    ctx.restore();
+  }
+  if (bottomRightOrnament) {
+    ctx.save();
+    ctx.globalAlpha = .88;
+    ctx.drawImage(bottomRightOrnament, 1256, 728, 290, 230);
+    ctx.restore();
+  }
 
-    ctx.fillStyle = "#24283f";
-    ctx.font = "500 27px DM Sans, Arial";
-    ctx.fillText("Diberikan kepada", 800, 470);
+  ctx.textAlign = "center";
+  const phoenix = new Image();
+  phoenix.onload = () => ctx.drawImage(phoenix, 748, 58, 104, 104);
+  phoenix.src = "assets/phoenix-logo.png";
 
-    ctx.fillStyle = "#11162f";
-    ctx.font = "700 68px Playfair Display, Georgia";
-    ctx.fillText(participant.name, 800, 555);
+  ctx.fillStyle = "#075fa5";
+  ctx.font = "700 20px Outfit, Arial";
+  ctx.fillText("PHOENIX CREATIVE KINGDOM", 800, 178);
+  ctx.strokeStyle = "#54c9ef";
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(455, 202); ctx.lineTo(690, 202); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(910, 202); ctx.lineTo(1145, 202); ctx.stroke();
 
-    ctx.strokeStyle = "#c3a45f";
-    ctx.beginPath();
-    ctx.moveTo(430, 590);
-    ctx.lineTo(1170, 590);
-    ctx.stroke();
+  ctx.fillStyle = "#087ebf";
+  ctx.font = "700 44px Outfit, Arial";
+  ctx.fillText(presentation === winners ? "SERTIFIKAT PENGHARGAAN" : "SERTIFIKAT FINALIS", 800, 236);
+  ctx.fillStyle = "#31566d";
+  ctx.font = "600 19px DM Sans, Arial";
+  ctx.fillText(`Nomor: WEBCARD/ID/${participant.id || "000"}/2026`, 800, 268);
 
-    ctx.fillStyle = "#24283f";
-    ctx.font = "600 31px DM Sans, Arial";
-    ctx.fillText(participant.place, 800, 660);
-    ctx.font = "500 24px DM Sans, Arial";
-    ctx.fillText("SMART DIGITAL WEBCARD CHALLENGE 2026", 800, 720);
-    ctx.fillText(participant.title, 800, 770);
-    ctx.fillStyle = "#8b6d32";
-    ctx.font = "500 22px DM Sans, Arial";
-    ctx.fillText(participant.institution, 800, 820);
+  ctx.fillStyle = "#075fa5";
+  ctx.font = "700 24px DM Sans, Arial";
+  ctx.fillText("Diberikan kepada", 800, 430);
+  ctx.fillStyle = "#102f49";
+  const participantName = participant.name.toUpperCase();
+  ctx.font = participantName.length > 24
+    ? "700 50px Playfair Display, Georgia"
+    : "700 64px Playfair Display, Georgia";
+  ctx.fillText(participantName, 800, 500, 1120);
 
-    ctx.fillStyle = "#24283f";
-    ctx.font = "600 24px DM Sans, Arial";
-    ctx.fillText("Mentor", 460, 900);
-    ctx.fillText("Phoenix Creative Kingdom", 1140, 900);
-    ctx.font = "500 21px DM Sans, Arial";
-    ctx.fillText("DevyMae", 460, 940);
-  };
-  logo.src = "assets/phoenix-logo.png";
+  ctx.strokeStyle = "#42b9e7";
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(430, 525); ctx.lineTo(1170, 525); ctx.stroke();
+  ctx.fillStyle = "#087ebf";
+  ctx.beginPath(); ctx.arc(800, 525, 5, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = "#087ebf";
+  ctx.font = "700 30px DM Sans, Arial";
+  ctx.fillText(participant.place, 800, 570);
+  ctx.fillStyle = "#36566b";
+  ctx.font = "500 22px DM Sans, Arial";
+  ctx.fillText("SMART DIGITAL WEBCARD CHALLENGE 2026", 800, 610);
+
+  ctx.fillStyle = "#173f5d";
+  ctx.font = "600 20px DM Sans, Arial";
+  const title = participant.title || "—";
+  ctx.fillText(title.length > 58 ? title.slice(0, 55) + "..." : title, 800, 650, 1000);
+  ctx.fillStyle = "#66849a";
+  ctx.font = "600 18px DM Sans, Arial";
+  ctx.fillText("Indonesia, 23 Desember 2026", 800, 688);
+
+  ctx.strokeStyle = "rgba(69,166,210,.35)";
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(140, 720); ctx.lineTo(1460, 720); ctx.stroke();
+
+  const stampAdmin = new Image();
+  stampAdmin.onload = () => ctx.drawImage(stampAdmin, 285, 728, 150, 150);
+  stampAdmin.src = "assets/stamp_Admin.png";
+  const stampMentor = new Image();
+  stampMentor.onload = () => ctx.drawImage(stampMentor, 725, 728, 150, 150);
+  stampMentor.src = "assets/stamp_Mentor.png";
+  const stampFounder = new Image();
+  stampFounder.onload = () => ctx.drawImage(stampFounder, 1165, 728, 150, 150);
+  stampFounder.src = "assets/stamp_Founder.png";
+
+  ctx.fillStyle = "#102f49";
+  ctx.font = "700 17px DM Sans, Arial";
+  ctx.fillText("(All Admin)", 360, 902);
+  ctx.fillText("DevyMae", 800, 902);
+  ctx.fillText("Joan Septian", 1240, 902);
 }
 
 function openCertificate() {
@@ -485,6 +721,53 @@ function closeCertificate() {
   ui.controls.classList.remove("hidden");
 }
 
+let rankingPage = 0;
+let rankingTimer = null;
+
+function openRanking() {
+  stopAutoShow();
+  if (rankingTimer) clearInterval(rankingTimer);
+  rankingPage = 0;
+  renderRankingPage();
+  showOnly(ui.rankingBoard);
+  ui.controls.classList.remove("hidden");
+  $("footerHint").textContent = "Ranking peserta tampil otomatis";
+  rankingTimer = setInterval(() => {
+    rankingPage = (rankingPage + 1) % Math.ceil(rankingData.length / 5);
+    renderRankingPage();
+  }, 5500);
+}
+
+function closeRanking() {
+  if (rankingTimer) {
+    clearInterval(rankingTimer);
+    rankingTimer = null;
+  }
+  showOnly(ui.intro);
+  ui.controls.classList.add("hidden");
+}
+
+function renderRankingPage() {
+  const pageSize = 5;
+  const pages = Math.ceil(rankingData.length / pageSize);
+  rankingPage = Math.max(0, Math.min(rankingPage, pages - 1));
+  const rows = rankingData.slice(rankingPage * pageSize, (rankingPage + 1) * pageSize);
+  ui.rankingList.innerHTML = rows.map((participant) => {
+    const rank = participant.rank || rankingData.indexOf(participant) + 1;
+    const score = participant.score === null || participant.score === undefined
+      ? "—"
+      : Number(participant.score).toLocaleString("id-ID");
+    return `<tr style="animation-delay:${rows.indexOf(participant) * 70}ms">
+      <td>#${String(rank).padStart(2, "0")}</td>
+      <td>${participant.name}</td>
+      <td>${score}</td>
+    </tr>`;
+  }).join("");
+  ui.rankingDots.innerHTML = Array.from({ length: pages }, (_, index) =>
+    `<i class="${index === rankingPage ? "active" : ""}"></i>`
+  ).join("");
+}
+
 function next() { stopAutoShow(); if (current < presentation.length - 1) renderWinner(current + 1); else { showOnly(ui.intro); ui.controls.classList.add("hidden"); } }
 function previous() { stopAutoShow(); if (current > 0) renderWinner(current - 1); else { showOnly(ui.intro); ui.controls.classList.add("hidden"); } }
 
@@ -493,16 +776,14 @@ $("startBtn").addEventListener("click", () => {
   presentation = winners;
   ui.place.textContent = "PENGHARGAAN";
   playLocalBacksound();
-  loadYoutubeSoundtrack();
   startAmbient();
   startCountdown(() => renderWinner(0));
 });
 $("finalistsBtn").addEventListener("click", () => {
   stopAutoShow();
-  presentation = finalists;
-  ui.place.textContent = "DAFTAR FINALIS";
+  presentation = finalistsAlphabetical;
+  ui.place.textContent = "DAFTAR 15 FINALIS";
   playLocalBacksound();
-  loadYoutubeSoundtrack();
   startAmbient();
   renderWinner(0);
 });
@@ -517,6 +798,7 @@ $("fullscreenBtn").addEventListener("click", async () => {
   } catch (e) { console.warn("Mode layar penuh tidak tersedia", e); }
 });
 $("certificateBtn").addEventListener("click", openCertificate);
+$("rankingBtn").addEventListener("click", openRanking);
 $("certificateCloseBtn").addEventListener("click", closeCertificate);
 $("certificateDownloadBtn").addEventListener("click", () => {
   const participant = currentParticipant();
@@ -546,40 +828,24 @@ $("audioBtn").addEventListener("click", () => {
   $("audioBtn").title = audioEnabled ? "Matikan efek suara" : "Aktifkan efek suara";
   $("audioBtn").setAttribute("aria-pressed", String(audioEnabled));
   if (audioEnabled) {
-    if (youtubePlayer) {
-      youtubePlayer.unMute();
-      youtubePlayer.playVideo();
-      stopLocalBacksound();
-    } else {
-      loadYoutubeSoundtrack();
-      playLocalBacksound();
-    }
+    playLocalBacksound();
+    if (ui.countdown.classList.contains("hidden")) setBacksoundVolume(1);
+    if (!ui.announcementVideo.paused) ui.announcementVideo.muted = false;
     startAmbient();
     playTone(523.25, 0.35, "sine", 0.05);
   } else {
     stopLocalBacksound();
-    if (youtubePlayer) youtubePlayer.mute();
+    ui.announcementVideo.muted = true;
     stopAmbient();
   }
 });
-$("soundGate").addEventListener("click", () => {
-  audioEnabled = true;
-  $("soundGate").classList.add("hidden");
-  $("audioBtn").textContent = "♪";
-  $("audioBtn").setAttribute("aria-pressed", "true");
-  if (youtubePlayer) {
-    youtubePlayer.unMute();
-    youtubePlayer.playVideo();
-    stopLocalBacksound();
-  } else {
-    loadYoutubeSoundtrack();
-    playLocalBacksound();
-  }
-  startAmbient();
-  ensureAudio();
-});
 document.addEventListener("keydown", (e) => {
-  if (audioEnabled) playLocalBacksound();
+  if (audioEnabled) {
+    playLocalBacksound();
+    if (ui.announcementVideo && ui.announcementVideo.paused) {
+      ui.announcementVideo.load();
+    }
+  }
   if (e.key === "Escape" && !ui.certificateView.classList.contains("hidden")) {
     closeCertificate();
     return;
@@ -592,18 +858,22 @@ document.addEventListener("keydown", (e) => {
 
 document.addEventListener("pointerdown", () => {
   if (audioEnabled) {
-    if (youtubePlayer) {
-      youtubePlayer.unMute();
-      youtubePlayer.playVideo();
-      stopLocalBacksound();
-    } else {
-      loadYoutubeSoundtrack();
-      playLocalBacksound();
+    if (ui.countdown.classList.contains("hidden")) playLocalBacksound();
+    if (ui.announcementVideo && ui.countdown.classList.contains("hidden")) {
+      ui.announcementVideo.load();
+      const unlockVideo = ui.announcementVideo.play();
+      if (unlockVideo && typeof unlockVideo.then === "function") {
+        unlockVideo.then(() => {
+          ui.announcementVideo.pause();
+          ui.announcementVideo.currentTime = 0;
+        }).catch(() => {});
+      }
     }
   }
   ensureAudio();
-}, { once: true });
+});
 
 setLoading(false);
 showOnly(ui.intro);
+loadRankingCsv();
 startAutoShow();
